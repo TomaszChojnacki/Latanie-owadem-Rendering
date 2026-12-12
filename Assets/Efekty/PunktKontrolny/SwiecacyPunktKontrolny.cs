@@ -8,6 +8,9 @@ public class SwiecacyPunktKontrolny : MonoBehaviour
     [Header("Punktacja")]
     [SerializeField] private int liczbaPunktow = 10;
 
+    [Header("Wykrywanie gracza")]
+    [SerializeField] private Rigidbody cialoOwada;
+
     [Header("Ponowna aktywacja")]
     [SerializeField] private float czasOdnowienia = 10f;
     [SerializeField] private float czasZnikania = 0.5f;
@@ -169,31 +172,33 @@ public class SwiecacyPunktKontrolny : MonoBehaviour
 
 
     // WYKRYWANIE OWADA -------------------------------------------------------
+
     private void OnTriggerEnter(Collider innyObiekt)
     {
         if (!czyAktywny)
+            return;
+
+        if (cialoOwada == null)
         {
+            Debug.LogWarning(
+                "Nie przypisano Rigidbody owada!",
+                this
+            );
             return;
         }
 
-        // Sprawdzenie, czy w trigger wlecial gracz.
-        bool czyGracz = innyObiekt.CompareTag("Player");
-
-        // Obsluga colliderow znajdujacych sie
-        // na obiektach potomnych owada.
-        if (!czyGracz && innyObiekt.attachedRigidbody != null)
-        {
-            czyGracz =
-                innyObiekt.attachedRigidbody.CompareTag("Player");
-        }
-
-        if (!czyGracz)
-        {
+        // Sprawdzamy, czy Collider nalezy
+        // do fizycznego obiektu OwadGracz.
+        if (innyObiekt.attachedRigidbody != cialoOwada)
             return;
-        }
+
+        Debug.Log(
+            "Pszczola zebrala punkt: " + gameObject.name
+        );
 
         ZbierzPunkt();
     }
+
 
     // ZEBRANIE PUNKTU -------------------------------------------------------
     private void ZbierzPunkt()
