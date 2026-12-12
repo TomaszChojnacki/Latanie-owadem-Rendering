@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030977225}
   - component: {fileID: 1030977226}
-  - component: {fileID: 1030977227}
+  - component: {fileID: 2775084351833530611}
   m_Layer: 0
   m_Name: SM_His_Wil_Equipment_Saddle_Leather_Worn_01
   m_TagString: Untagged
@@ -68,8 +68,8 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030977242}
   m_Enabled: 1
---- !u!64 &1030977227
-MeshCollider:
+--- !u!65 &2775084351833530611
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -86,10 +86,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000001764721383227474585, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.31, y: 0.2, z: 0.44}
+  m_Center: {x: 0, y: 0.1, z: 0}
 --- !u!1 &1030977228
 GameObject:
   m_ObjectHideFlags: 0

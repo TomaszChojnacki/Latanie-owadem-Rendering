@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030973466}
   - component: {fileID: 1030973467}
-  - component: {fileID: 1030973468}
+  - component: {fileID: 7904119651237421365}
   m_Layer: 0
   m_Name: SM_His_Sal_Furniture_Lamp_Wood_Old_02_A
   m_TagString: Untagged
@@ -69,8 +69,8 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030973483}
   m_Enabled: 1
---- !u!64 &1030973468
-MeshCollider:
+--- !u!65 &7904119651237421365
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -87,10 +87,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000011352742309882901081, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 1.6, z: 0.34}
+  m_Center: {x: 0.003, y: 0.78, z: -0.003}
 --- !u!1 &1030973469
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,13 +498,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4792780760613998073, guid: aeea60024dbf19549a44a5da816df248, type: 3}
+      propertyPath: m_Range
+      value: 2.4257593
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792780760613998073, guid: aeea60024dbf19549a44a5da816df248, type: 3}
+      propertyPath: m_Intensity
+      value: 2.250787
+      objectReference: {fileID: 0}
     - target: {fileID: 5476589351574077805, guid: aeea60024dbf19549a44a5da816df248, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.04
+      value: 0.04168014
       objectReference: {fileID: 0}
     - target: {fileID: 5476589351574077805, guid: aeea60024dbf19549a44a5da816df248, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.09
+      value: 0.09756064
+      objectReference: {fileID: 0}
+    - target: {fileID: 5476589351574077805, guid: aeea60024dbf19549a44a5da816df248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99190223
+      objectReference: {fileID: 0}
+    - target: {fileID: 5476589351574077805, guid: aeea60024dbf19549a44a5da816df248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.12700388
+      objectReference: {fileID: 0}
+    - target: {fileID: 5476589351574077805, guid: aeea60024dbf19549a44a5da816df248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5476589351574077805, guid: aeea60024dbf19549a44a5da816df248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8988678329823219918, guid: aeea60024dbf19549a44a5da816df248, type: 3}
       propertyPath: m_Name

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030976596}
   - component: {fileID: 1030976597}
-  - component: {fileID: 1030976598}
+  - component: {fileID: 3247478266567791216}
   m_Layer: 0
   m_Name: SM_Res_Rur_Storage_Bucket_Metal_Worn_03
   m_TagString: Untagged
@@ -68,8 +68,8 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030976613}
   m_Enabled: 1
---- !u!64 &1030976598
-MeshCollider:
+--- !u!65 &3247478266567791216
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -86,10 +86,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000017466344172608972217, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.37, y: 0.26, z: 0.37}
+  m_Center: {x: 0, y: 0.14, z: 0}
 --- !u!1 &1030976599
 GameObject:
   m_ObjectHideFlags: 0

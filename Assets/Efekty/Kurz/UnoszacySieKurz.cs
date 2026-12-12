@@ -111,10 +111,10 @@ public class UnoszacySieKurz : MonoBehaviour
 
         systemKurzu.Play();
 
-        Debug.Log(
-            "Uruchomiono efekt unoszacego sie kurzu: "
-            + gameObject.name
-        );
+        //Debug.Log(
+        //    "Uruchomiono efekt unoszacego sie kurzu: "
+        //    + gameObject.name
+        //);
     }
 
     // =====================================

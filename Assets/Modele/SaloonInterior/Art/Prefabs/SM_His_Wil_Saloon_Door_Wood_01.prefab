@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1030972002}
   - component: {fileID: 1030972003}
-  - component: {fileID: 1030972004}
   m_Layer: 0
   m_Name: SM_His_Wil_Saloon_Door_Wood_01
   m_TagString: Untagged
@@ -68,28 +67,6 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030972019}
   m_Enabled: 1
---- !u!64 &1030972004
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1030972001}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000007682525132969851375, type: 3}
 --- !u!1 &1030972005
 GameObject:
   m_ObjectHideFlags: 0

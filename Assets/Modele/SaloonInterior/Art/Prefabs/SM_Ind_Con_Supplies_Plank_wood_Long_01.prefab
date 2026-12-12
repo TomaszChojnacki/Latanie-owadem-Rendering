@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030974586}
   - component: {fileID: 1030974587}
-  - component: {fileID: 1030974588}
+  - component: {fileID: 5059736459593892261}
   m_Layer: 0
   m_Name: SM_Ind_Con_Supplies_Plank_wood_Long_01
   m_TagString: Untagged
@@ -68,8 +68,8 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030974603}
   m_Enabled: 1
---- !u!64 &1030974588
-MeshCollider:
+--- !u!65 &5059736459593892261
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -86,10 +86,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000002653651359137985021, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.21, y: 0.033, z: 3}
+  m_Center: {x: 0.009, y: 0, z: 0}
 --- !u!1 &1030974589
 GameObject:
   m_ObjectHideFlags: 0

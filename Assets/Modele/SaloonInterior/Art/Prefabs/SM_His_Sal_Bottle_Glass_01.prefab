@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030974077}
   - component: {fileID: 1030974078}
-  - component: {fileID: 1030974079}
+  - component: {fileID: 2066070709944744790}
   m_Layer: 0
   m_Name: SM_His_Sal_Bottle_Glass_01
   m_TagString: Untagged
@@ -68,8 +68,8 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030974094}
   m_Enabled: 1
---- !u!64 &1030974079
-MeshCollider:
+--- !u!65 &2066070709944744790
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -86,10 +86,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000015294263460338942884, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.06, y: 0.3, z: 0.07}
+  m_Center: {x: 0, y: 0.14, z: 0}
 --- !u!1 &1030974080
 GameObject:
   m_ObjectHideFlags: 0

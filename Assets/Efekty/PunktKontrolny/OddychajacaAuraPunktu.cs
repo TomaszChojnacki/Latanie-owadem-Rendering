@@ -143,10 +143,10 @@ public class OddychajacaAuraPunktu : MonoBehaviour
         PrzygotujCzasteczki();
         UtworzWspolnaSiatke();
 
-        Debug.Log(
-            "Utworzono aure. " +
-            "Liczba czasteczek: " + liczbaCzasteczek
-        );
+        //Debug.Log(
+        //    "Utworzono aure. " +
+        //    "Liczba czasteczek: " + liczbaCzasteczek
+        //);
     }
 
     // PRZYGOTOWANIE DANYCH CZASTECZEK -----------------------------

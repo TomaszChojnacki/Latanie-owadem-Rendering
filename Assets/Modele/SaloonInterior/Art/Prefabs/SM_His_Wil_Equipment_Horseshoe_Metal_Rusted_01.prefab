@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1030976382}
   - component: {fileID: 1030976383}
-  - component: {fileID: 1030976384}
   m_Layer: 0
   m_Name: SM_His_Wil_Equipment_Horseshoe_Metal_Rusted_01
   m_TagString: Untagged
@@ -68,28 +67,6 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030976399}
   m_Enabled: 1
---- !u!64 &1030976384
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1030976381}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000010760099354670535059, type: 3}
 --- !u!1 &1030976385
 GameObject:
   m_ObjectHideFlags: 0

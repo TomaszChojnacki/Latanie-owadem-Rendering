@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030974930}
   - component: {fileID: 1030974931}
-  - component: {fileID: 1030974932}
+  - component: {fileID: 640262402150740271}
   m_Layer: 0
   m_Name: SM_Mis_Ant_Bone_Ornate_01
   m_TagString: Untagged
@@ -68,8 +68,8 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1030974947}
   m_Enabled: 1
---- !u!64 &1030974932
-MeshCollider:
+--- !u!65 &640262402150740271
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -86,10 +86,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: abc00000000014664324380516718153, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.16, y: 0.12, z: 0.11}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1030974933
 GameObject:
   m_ObjectHideFlags: 0
