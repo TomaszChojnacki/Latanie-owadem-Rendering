@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -7,49 +8,48 @@ public class AnimacjaOwada : MonoBehaviour
     [Header("Animator pszczoly")]
     public Animator animatorOwada;
 
-    [Header("Wykrywanie ruchu")]
-    public float progLotu = 0.2f;
+    [Header("Czujnik nog")]
+    public Transform czujnikNog;
 
-    [Header("Wykrywanie siedzenia")]
-    public float maksymalnaPredkoscLadowania = 0.3f;
+    [Header("Wykrywanie powierzchni")]
+    public float zasiegCzujnika = 0.3f;
 
     [Range(0f, 1f)]
-    public float minimalnaNormalnaPodloza = 0.6f;
+    public float zgodnoscNogZPowierzchnia = 0.7f;
 
-    public float czasPamieciKontaktu = 0.1f;
+    [Header("Predkosc")]
+    public float progLotu = 0.2f;
+    public float maksymalnaPredkoscLadowania = 0.3f;
 
     private Rigidbody cialoOwada;
+
+    // Zapamietujemy powierzchnie,
+    // z ktorymi owad ma kontakt.
+    private HashSet<Collider> dotykanePowierzchnie =
+        new HashSet<Collider>();
 
     // 0 - Idle
     // 1 - Zawis
     // 2 - Lot
     private int stanAnimacji = -1;
 
-    private float ostatniKontaktZPodlozem = -100f;
-
     void Start()
     {
         cialoOwada = GetComponent<Rigidbody>();
 
-        if (animatorOwada == null)
+        if (animatorOwada == null ||
+            czujnikNog == null)
         {
             Debug.LogError(
-                "Nie przypisano Animatora pszczoly!"
+                "Przypisz Animator i CzujnikNog!"
             );
 
             enabled = false;
             return;
         }
 
-        // Animacja nie steruje ruchem calego modelu.
         animatorOwada.applyRootMotion = false;
 
-        // Nie przerywamy animacji poza kamera.
-        animatorOwada.cullingMode =
-            AnimatorCullingMode.AlwaysAnimate;
-
-        // Na poczatku owad jest w zawisie,
-        // chyba ze fizyka wykryje podloze.
         UstawAnimacje(1);
     }
 
@@ -58,57 +58,108 @@ public class AnimacjaOwada : MonoBehaviour
         float predkosc =
             cialoOwada.linearVelocity.magnitude;
 
-        // Sprawdzamy, czy owad niedawno
-        // dotykal powierzchni od dolu.
-        bool dotykaPodloza =
-            Time.time - ostatniKontaktZPodlozem
-            <= czasPamieciKontaktu;
+        bool probujeLeciec =
+            Input.GetKey(KeyCode.W) ||
+            Input.GetKey(KeyCode.S) ||
+            Input.GetKey(KeyCode.A) ||
+            Input.GetKey(KeyCode.D) ||
+            Input.GetKey(KeyCode.Space) ||
+            Input.GetKey(KeyCode.LeftControl) ||
+            Input.GetKey(KeyCode.RightControl);
 
-        // Stan 0 - siedzenie na powierzchni.
-        if (dotykaPodloza &&
-            predkosc < maksymalnaPredkoscLadowania)
+        // Sprawdzamy, czy nogi sa
+        // prawidlowo skierowane do powierzchni.
+        bool mozeSiedziec = SprawdzNogi();
+
+        // 0 - Owadowi udalo sie usiasc.
+        if (mozeSiedziec &&
+            predkosc < maksymalnaPredkoscLadowania &&
+            !probujeLeciec)
         {
             UstawAnimacje(0);
         }
 
-        // Stan 2 - aktywny lot.
-        else if (predkosc > progLotu)
+        // 2 - Owad aktywnie leci.
+        else if (probujeLeciec ||
+                 predkosc > progLotu)
         {
             UstawAnimacje(2);
         }
 
-        // Stan 1 - zawis w powietrzu.
+        // 1 - Zawis w powietrzu.
         else
         {
             UstawAnimacje(1);
         }
     }
 
-    // Wywolywane podczas kontaktu
-    // fizycznego z innym obiektem.
-    void OnCollisionStay(Collision kolizja)
+    bool SprawdzNogi()
     {
-        // Sprawdzamy wszystkie punkty kontaktu.
-        for (int i = 0; i < kolizja.contactCount; i++)
+        if (dotykanePowierzchnie.Count == 0)
+            return false;
+
+        // Kierunek od tulowia do nog.
+        Vector3 kierunekNog =
+            -czujnikNog.up;
+
+        // Szukamy powierzchni w tym kierunku.
+        RaycastHit[] trafienia = Physics.RaycastAll(
+            czujnikNog.position,
+            kierunekNog,
+            zasiegCzujnika,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore
+        );
+
+        foreach (RaycastHit trafienie in trafienia)
         {
-            ContactPoint kontakt =
-                kolizja.GetContact(i);
-
-            // Normalna skierowana odpowiednio
-            // ku gorze oznacza podloze,
-            // a nie pionowa sciane.
-            if (kontakt.normal.y >=
-                minimalnaNormalnaPodloza)
+            // Ignorujemy obiekty, z ktorymi
+            // owad nie ma kontaktu fizycznego.
+            if (!dotykanePowierzchnie.Contains(
+                trafienie.collider))
             {
-                ostatniKontaktZPodlozem =
-                    Time.time;
+                continue;
+            }
 
-                break;
+            // Normalna powierzchni powinna
+            // wskazywac od powierzchni
+            // w strone tulowia owada.
+            float zgodnosc = Vector3.Dot(
+                trafienie.normal,
+                czujnikNog.up
+            );
+
+            if (zgodnosc >=
+                zgodnoscNogZPowierzchnia)
+            {
+                return true;
             }
         }
+
+        return false;
     }
 
-    // Przekazujemy stan do Animatora.
+    void OnCollisionEnter(Collision kolizja)
+    {
+        dotykanePowierzchnie.Add(
+            kolizja.collider
+        );
+    }
+
+    void OnCollisionStay(Collision kolizja)
+    {
+        dotykanePowierzchnie.Add(
+            kolizja.collider
+        );
+    }
+
+    void OnCollisionExit(Collision kolizja)
+    {
+        dotykanePowierzchnie.Remove(
+            kolizja.collider
+        );
+    }
+
     void UstawAnimacje(int nowyStan)
     {
         if (stanAnimacji == nowyStan)
@@ -122,19 +173,29 @@ public class AnimacjaOwada : MonoBehaviour
         );
     }
 
-    // Podglad aktualnego stanu
-    // w Inspectorze podczas gry.
-    public string PobierzStanAnimacji()
+    // Rysowanie czujnika w Scene View.
+    void OnDrawGizmosSelected()
     {
-        if (stanAnimacji == 0)
-            return "Idle - siedzi";
+        if (czujnikNog == null)
+            return;
 
-        if (stanAnimacji == 1)
-            return "Zawis - w powietrzu";
+        Gizmos.color = Color.green;
 
-        if (stanAnimacji == 2)
-            return "Lot - przemieszcza sie";
+        Vector3 poczatekPromienia =
+            czujnikNog.position;
 
-        return "Nieznany";
+        Vector3 koniecPromienia =
+            poczatekPromienia
+            - czujnikNog.up * zasiegCzujnika;
+
+        Gizmos.DrawLine(
+            poczatekPromienia,
+            koniecPromienia
+        );
+
+        Gizmos.DrawSphere(
+            koniecPromienia,
+            0.015f
+        );
     }
 }
